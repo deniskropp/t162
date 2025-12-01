@@ -1,0 +1,5 @@
+{
+  "name": "TunnelStrike 3D",
+  "description": "An endless 3D tunnel shooter inspired by the classic TunnelStrike. Navigate an infinite neon corridor, aim with precision, and destroy targets in this high-paced reaction game built with React Three Fiber.",
+  "requestFramePermissions": []
+}
