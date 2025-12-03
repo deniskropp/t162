@@ -6,22 +6,22 @@ export const UI: React.FC = () => {
 
   if (gameState === 'MENU') {
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 text-white z-50 backdrop-blur-sm">
+      <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 text-white z-50 backdrop-blur-sm">
         <h1 className="text-6xl font-bold mb-4 text-cyan-400 tracking-wider" style={{ textShadow: '0 0 20px #00ffff' }}>TUNNEL STRIKE</h1>
         <p className="text-xl mb-8 text-gray-300">Endless 3D Tunnel Shooter</p>
-        
+
         <div className="bg-gray-900 p-8 rounded-lg border border-cyan-500/30 shadow-2xl max-w-md w-full text-center">
-            <p className="mb-6 text-sm text-cyan-200/70">
-                MOUSE to Aim<br/>
-                CLICK to Shoot<br/>
-                Destroy red targets. Avoid collisions.
-            </p>
-            <button 
-                onClick={startGame}
-                className="px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(8,145,178,0.5)]"
-            >
-                START MISSION
-            </button>
+          <p className="mb-6 text-sm text-cyan-200/70">
+            MOUSE to Aim<br />
+            CLICK to Shoot<br />
+            Destroy red targets. Avoid collisions.
+          </p>
+          <button
+            onClick={startGame}
+            className="px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(8,145,178,0.5)]"
+          >
+            START MISSION
+          </button>
         </div>
       </div>
     );
@@ -32,14 +32,14 @@ export const UI: React.FC = () => {
       <div className="absolute inset-0 flex flex-col items-center justify-center bg-red-900/40 text-white z-50 backdrop-blur-md">
         <h1 className="text-6xl font-bold mb-2 text-red-500" style={{ textShadow: '0 0 20px #ff0000' }}>MISSION FAILED</h1>
         <div className="text-2xl mb-8 flex flex-col items-center gap-2">
-            <span>Score: <span className="text-white font-mono">{score}</span></span>
-            <span className="text-sm text-gray-400">High Score: {highScore}</span>
+          <span>Score: <span className="text-white font-mono">{score}</span></span>
+          <span className="text-sm text-gray-400">High Score: {highScore}</span>
         </div>
-        <button 
-            onClick={resetGame}
-            className="px-8 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded transition-all shadow-[0_0_15px_rgba(220,38,38,0.5)]"
+        <button
+          onClick={resetGame}
+          className="px-8 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded transition-all shadow-[0_0_15px_rgba(220,38,38,0.5)]"
         >
-            RETRY
+          RETRY
         </button>
       </div>
     );
@@ -50,21 +50,21 @@ export const UI: React.FC = () => {
       {/* HUD Header */}
       <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-start bg-gradient-to-b from-black/80 to-transparent">
         <div className="flex flex-col">
-            <span className="text-cyan-500 text-xs tracking-widest uppercase">Score</span>
-            <span className="text-4xl font-mono text-white" style={{ textShadow: '0 0 10px cyan' }}>
-                {score.toString().padStart(6, '0')}
-            </span>
+          <span className="text-cyan-500 text-xs tracking-widest uppercase">Score</span>
+          <span className="text-4xl font-mono text-white" style={{ textShadow: '0 0 10px cyan' }}>
+            {score.toString().padStart(6, '0')}
+          </span>
         </div>
-        
+
         <div className="flex flex-col items-end">
-            <span className="text-red-500 text-xs tracking-widest uppercase">Integrity</span>
-            <div className="w-48 h-4 bg-gray-900 border border-gray-700 rounded-sm mt-1 overflow-hidden relative">
-                <div 
-                    className="h-full bg-red-600 transition-all duration-300 ease-out"
-                    style={{ width: `${health}%` }}
-                />
-                <div className="absolute inset-0 bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzj//v37zaDHgCGIUCHgAgDbkxPW4i7C8AAAAABJRU5ErkJggg==')] opacity-30" />
-            </div>
+          <span className="text-red-500 text-xs tracking-widest uppercase">Integrity</span>
+          <div className="w-48 h-4 bg-gray-900 border border-gray-700 rounded-sm mt-1 overflow-hidden relative">
+            <div
+              className="h-full bg-red-600 transition-all duration-300 ease-out"
+              style={{ width: `${health}%` }}
+            />
+            <div className="absolute inset-0 bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzj//v37zaDHgCGIUCHgAgDbkxPW4i7C8AAAAABJRU5ErkJggg==')] opacity-30" />
+          </div>
         </div>
       </div>
 

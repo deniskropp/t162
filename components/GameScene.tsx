@@ -15,8 +15,8 @@ export const GameScene: React.FC = () => {
       gl={{ antialias: false, powerPreference: "high-performance" }}
     >
       <color attach="background" args={['#000000']} />
-      <fog attach="fog" args={['#000000', 20, 100]} />
-      
+      <fog attach="fog" args={['#000000', 20, 180]} />
+
       {/* Lighting */}
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} intensity={1} />
@@ -25,19 +25,19 @@ export const GameScene: React.FC = () => {
       {/* Game Components */}
       <Tunnel />
       <WorldLogic />
-      
+
       {/* Visuals */}
       <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
-      
+
       {/* Post Processing */}
-      <EffectComposer disableNormalPass>
+      {/* <EffectComposer disableNormalPass>
         <Bloom luminanceThreshold={0.2} mipmapBlur intensity={1.5} radius={0.5} />
-      </EffectComposer>
+      </EffectComposer> */}
 
       {/* Controls */}
       {gameState === 'PLAYING' && (
-        <PointerLockControls 
-            selector="#root" // Lock whenever clicking root if playing
+        <PointerLockControls
+          selector="#root" // Lock whenever clicking root if playing
         />
       )}
     </Canvas>
